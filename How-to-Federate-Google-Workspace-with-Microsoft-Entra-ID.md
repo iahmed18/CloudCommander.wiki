@@ -43,3 +43,42 @@ Organisational Unit Name : MyforestOne-Automation [Disable Single Sign-On to thi
 Assigned Role : Super Admin
 ![02](https://github.com/iahmed18/CloudCommander/assets/162884193/02d73e58-1116-4b2e-9c76-deb10bf2c4a4)
 ![03](https://github.com/iahmed18/CloudCommander/assets/162884193/441b082c-de73-473d-b6e2-c35efffb35e4)
+
+Step 3: Deploy Google Cloud app for User Provisioning
+It’s time to deploy the Google Cloud Application for provisioning user accounts and groups from Entra ID to Google Workspace.
+Ensure that the configuration settings comply with the instructions provided in the video as outlined below.
+
+Name of the App: Sync Entra ID to Google Cloud
+Manage->Properties
+Enabled for users to sign-in : No
+User assignment required : No
+Visible to users : No
+Manage->Provisioning->Gets Started
+Change the provisioning mode from Manual to Automatic
+Click Admin Credentials -> Authorize->Sign-in with SuperAdmin Account->Accept the Google Terms of Service and privacy policy-> I understand->Allow->Click Test Connection->Save
+Step 4: Map User and Group by email address
+We have deployed Google app for user provisioning. The next step is to map users by their email addresses, ensuring each is unique within the Microsoft Entra ID tenant.
+
+To configure user mapping by email address, Navigate to Provisioning->Mappings->Provision Microsoft Entra ID Users->Attribute Mapping
+
+Select the row:-
+userPrincipalName->Edit->set Source Attribute to mail.
+surname and set Default value if null to _.
+givenName and set Default value if null to _.
+Click ok->Save
+![5](https://github.com/iahmed18/CloudCommander/assets/162884193/2cc3386c-2a45-4922-8658-22c42686bc54)
+Step 5: Configure Microsoft Entra ID to automatically provision users to Cloud Identity or Google Workspace
+Activating automatic user provisioning synchronises Entra ID user accounts with Google Cloud. New users in Entra ID are automatically added to Google Cloud. This process consists of three steps.
+
+Step 5.1 : Define the Scope for User Synchronisation
+Navigate to Manage->Users and groups->Add User/Group-> Select the group name created for Sales department members, “Sales-MyforestOne“.->Click Assign.
+![6](https://github.com/iahmed18/CloudCommander/assets/162884193/cf3ae046-c286-42af-af0c-f6d80c777279)
+Step 5.2 : Activate Automatic Provisioning
+Go to Manage->Provisioning->Settings
+
+Enable “Send an email notification when a failure occurs“.
+Enable “Prevent accidental deletion” and set the value 200, to help avoid accidental deletions. This measure guarantees that users are not disabled or deleted unexpectedly. Any action that exceeds the set threshold will necessitate explicit authorization from an admin before the deletions can proceed.
+Under Scope->Sync only assigned users and groups.
+Set the Provisioning Status : On->Click Save
+![image](https://github.com/iahmed18/CloudCommander/assets/162884193/a067d2a2-a844-4c97-acc4-9004a759a28a)
+
