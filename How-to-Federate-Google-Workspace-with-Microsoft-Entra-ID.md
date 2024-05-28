@@ -30,3 +30,16 @@ The Hybrid Entra ID environment has been configured to support this demonstratio
 
 The below figure shows the current high-level architecture of the actual environment.
 ![01](https://github.com/iahmed18/CloudCommander/assets/162884193/7b11784a-7512-4eee-8d1c-b90b4d0b79ca)
+
+Implementation Steps
+Step 1: Onboarding a New Domain
+Initially, we need to register the domain sales.myforest1.com with Microsoft 365. And then, sign in to the [Google Admin Console](https://admin.google.com/ac/home?hl=en) using your Super Admin account and add the domain sales.myforest1.com.
+
+Step 2: Create an User Account for Automatic Provisioning
+Next, create a user account in Cloud Identity and assign it a Super Admin role. We will use this account for synchronisation or automatic provisioning. It is always beneficial to place this account in a separate organizational unit (OU) to prevent the default SSO policy from affecting this service account. Subsequently, enable two-step verification to safeguard this account from credential theft and malicious usage. The details of the service account are as follows.
+
+Service Account Name : entraid-provisioning@myforest1.com
+Organisational Unit Name : MyforestOne-Automation [Disable Single Sign-On to this OU)
+Assigned Role : Super Admin
+![02](https://github.com/iahmed18/CloudCommander/assets/162884193/02d73e58-1116-4b2e-9c76-deb10bf2c4a4)
+![03](https://github.com/iahmed18/CloudCommander/assets/162884193/441b082c-de73-473d-b6e2-c35efffb35e4)
