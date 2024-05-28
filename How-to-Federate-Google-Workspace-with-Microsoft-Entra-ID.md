@@ -81,4 +81,68 @@ Enable “Prevent accidental deletion” and set the value 200, to help avoid ac
 Under Scope->Sync only assigned users and groups.
 Set the Provisioning Status : On->Click Save
 ![image](https://github.com/iahmed18/CloudCommander/assets/162884193/a067d2a2-a844-4c97-acc4-9004a759a28a)
+Step 5.3 : Verify the synchronisation
+After saving the configuration, the application will start the initial synchronisation process. Subsequently, it will perform periodic synchronisations every 40 minutes to update from Entra ID to Google Cloud. You can keep track of the synchronisation status by referring to the figure below.
+![image](https://github.com/iahmed18/CloudCommander/assets/162884193/8d39a58d-8a0e-40c4-b47e-382ebf3dddf6)
+Step 6: Configure Single Sign-On
+Even though users who have Microsoft Entra ID can now get Cloud Identity or Google Workspace automatically, they cannot use these to sign in yet. To allow them to sign in, you still need to set up “single sign-on”. This section involves several tasks.
 
+Step 6.1: Deploy the Google Cloud application for Single Sign-On in Microsoft Entra ID
+Deploy Google Cloud application again and this time, I will name it as “Google Cloud -SSO” and enable the settings as shown below.
+
+Manage -> Properties
+Set Enabled for users to sign-in to Yes
+Set User assignment required to Yes ->Click Save.
+Step 6.2: Allow users to Sign-In in Microsoft Entra ID
+The number of users who can sign in to Google Cloud can be limited by assigning the enterprise application to specific users or user groups. As per our requirement we should allow Sales department members.
+
+Advertisement
+To do that, Navigate to Manage->Users and groups->Add User/Group-> Select the group name created for Sales department members, “Sales-MyforestOne” to sign-in->Click Assign.
+
+Step 6.3: Configure SAML Settings in Microsoft Entra ID
+To enable Cloud Identity for use with Microsoft Entra ID authentication, follow these steps.
+
+Manage-> Single sign-on->SAML box->Basic SAML Configuration->Edit->enter the following settings.
+Identifier (Entity ID) : google.com
+Reply URL (Assertion Consumer Service URL) : https://www.google.com/
+Sign on URL : [https://www.google.com/a/myforest1.com/ServiceLogin?continue=https://console.cloud.google.com/ ](https://www.google.com/a/myforest1.com/ServiceLogin?continue=https://console.cloud.google.com/)– Here I have used myforest1.com because this is configured as the PRIMARY DOMAIN name in my Cloud Identity or Google Workspace account. You can replace myforest1.com with your primary domain.
+Click Save and X button.
+On the SAML Signing Certificate box ->Certificate (Base64)->Download the certificate.
+On the “Set up Sync Entra ID to Google Cloud” box, record the “Login URL”.
+Step 6.4: Map users by email address for Single Sign-On
+On the Attributes & Claims box ->Edit->Unique User Identifier (Name ID)->Change Source attribute to user.mail ->Save->Delete all claims listed under Additional claims.
+Step 6.5: Enable Single Sign-On in Cloud Identity or Google Workspace
+After successfully setting up Microsoft Entra ID for single sign-on, the subsequent step is to enable single sign-on in your Cloud Identity or Google Workspace account. By enabling single sign-on, users will be able to access all their applications and services using a single set of login credentials, eliminating the need to remember multiple usernames and passwords.
+
+To complete the configuration, follow the steps provided below.
+
+Login into [Google Admin Console](https://admin.google.com/ac/home?hl=en) with SuperAdmin user->Show More->Security->Authentication–>SSO with third-party IdP->Set
+Setup SSO with third party identity provider : Enabled
+Sign-in page URL : https://login.microsoftonline.com/a16ebdfd-1eeb-4f85-a3ec-30607c2dd1bc/saml2
+Sign-out page URL : https://login.microsoftonline.com/common/wsfederation?wa=wsignout1.0
+Change password URL[:https://account.activedirectory.windowsazure.com/changepassword.aspx](https://account.activedirectory.windowsazure.com/changepassword.aspx)
+Verification certificate->Upload Certificate->Upload the token signing certificate that was downloaded from the SAML Certificates Box.
+Click Save
+![image](https://github.com/iahmed18/CloudCommander/assets/162884193/031cfe65-093e-41cf-89c1-2587f75eb8dc)
+Step 6.6: Testing single sign-on
+After completing the single sign-on configuration in Microsoft Entra ID and Cloud Identity or Google Workspace, verify the functionality by executing the given below test.
+
+Choose a test user account from the Sales Department Group that is provisioned to Cloud Identity or Google Workspace and registered with Entra MFA.
+Open a new browser window and go to [https://mail.google.com/](https://mail.goolge.com/)
+Enter the user’s email address on the Google Sign-In page and click Next.
+You will be redirected to the Entra ID login page.
+Enter the user’s email address on the Entra ID login page and password.
+You may be prompted to register security information or enroll in Multi-Factor Authentication (MFA).
+Once completed, Click Yes or No based on your preference on the next page.
+Accept the Google Terms and Conditions
+Now you are redirected to the Gmail mailbox
+At the upper left, click the avatar icon and click Sign out. You will then be redirected to an Entra ID page confirming that you’ve been successfully signed out.
+
+
+Conclusion
+We successfully completed how to set up Cloud identity or Google Workspace with Microsoft Entra ID, and we even finished the practical example section – how awesome is that?! Basically, with Entra ID and Google Cloud integration, you can access both applications using just one set of credentials. It’s super convenient and makes managing application access a breeze.
+
+Advertisement
+And let me tell you, configuring user or group provisioning and single sign-on features was an exciting challenge that gave me a feel for working with Entra Cloud Sync or Google Cloud Directory Sync and creating relying party trust in ADFS.
+
+The best part is, if you have or gain some knowledge of working with Entra Connect Sync and ADFS, you can easily accomplish this task. It’s a great way to streamline your work and improve your operational performance.
